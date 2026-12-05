@@ -1,3 +1,41 @@
+# ASV KKI 2027 — Web Monitoring GCS (`MagangKru18-Website`)
+
+## Arsitektur Dual-Repository ASV KKI 2027 (Kru 18 Dagozilla)
+
+| Repository | Cakupan | Tautan |
+| :--- | :--- | :--- |
+| **Web Monitoring GCS (Repo Ini)** | Front-End React + Vite (`src/`) & Back-End FastAPI (`backend/`, `docs/contract/`) | `<link-repo-web>` |
+| **Onboard Logic & CV** | ROS 2 / MAVROS (`asv_fsm`) & Model Computer Vision (`cv/`) | `<link-repo-logic>` |
+
+## Cara Menjalankan Lokal
+
+### 1. Back-End (FastAPI)
+```bash
+python3 -m venv backend/.venv
+source backend/.venv/bin/activate
+pip install -r backend/requirements.txt
+uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port 8000
+```
+
+### 2. Front-End (React + Vite)
+```bash
+npm install
+npm run dev
+```
+Buka `http://localhost:5173` — status koneksi di header akan otomatis berubah menjadi `CONNECTED`.
+
+### 3. Pengujian Otomatis
+```bash
+# Build Front-End
+npm run build
+
+# Unit & Integration Tests Back-End
+source backend/.venv/bin/activate
+cd backend && PYTHONPATH=. python -m pytest -v
+```
+
+---
+
 # Dagozilla GCS - Frontend Dashboard
 
 Aplikasi web modern berbasis **React 18** dan **Vite** ini dirancang secara khusus untuk menjadi "wajah" (antarmuka) dari sistem kendali Dagozilla ASV. 
